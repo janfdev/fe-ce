@@ -15,6 +15,8 @@ import Autoplay from "embla-carousel-autoplay";
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { Navigation } from "@/components/navigation";
+import Footer from "@/components/footer";
 
 export default function Home() {
   const [isMounted, setIsMounted] = useState(false);
@@ -94,6 +96,7 @@ export default function Home() {
 
   return (
     <>
+      <Navigation />
       <main className="pt-16">
         {/* Hero Section */}
         <section className="relative min-h-screen flex items-center justify-center bg-linear-to-br from-primary/10 via-background to-secondary/10">
@@ -299,7 +302,7 @@ export default function Home() {
                         variant="ghost"
                         className="text-primary hover:text-primary/80"
                       >
-                        <Link href="/courses">Pelajari Lebih</Link>
+                        <Link href="/kursus">Pelajari Lebih</Link>
                       </Button>
                     </div>
                   </Card>
@@ -309,6 +312,7 @@ export default function Home() {
           </div>
         </section>
       </main>
+      <Footer />
     </>
   );
 }

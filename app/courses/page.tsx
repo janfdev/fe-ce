@@ -1,12 +1,5 @@
-import HeroSectionCourse from "@/components/course/components/hero-section";
-import React from "react";
+import CoursesPage from "@/components/courses/courses-page";
 
-const page = () => {
-  return (
-    <div className="min-h-screen">
-      <HeroSectionCourse />
-    </div>
-  );
-};
-
-export default page;
+export default function Page() {
+  return <CoursesPage />;
+}

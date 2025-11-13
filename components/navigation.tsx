@@ -12,7 +12,7 @@ export function Navigation() {
     { label: "Beranda", href: "/" },
     { label: "Tentang Kami", href: "/#about" },
     { label: "Pengurus", href: "/pengurus" },
-    { label: "Kursus", href: "/courses" },
+    { label: "Kursus", href: "/kursus" },
     { label: "Partners", href: "/partners" },
   ];
 
