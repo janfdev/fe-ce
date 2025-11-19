@@ -32,6 +32,7 @@ export default function Home() {
       description:
         "Master Word, Excel, PowerPoint and professional document management",
       color: "bg-blue-50",
+      bgColor: "bg-blue-200",
       iconColor: "text-blue-600",
     },
     {
@@ -40,6 +41,7 @@ export default function Home() {
       description:
         "Learn HTML, CSS, JavaScript and web development fundamentals",
       color: "bg-indigo-50",
+      bgColor: "bg-indigo-200",
       iconColor: "text-indigo-600",
     },
     {
@@ -48,6 +50,7 @@ export default function Home() {
       description:
         "Create stunning visuals with Figma, Photoshop and design principles",
       color: "bg-purple-50",
+      bgColor: "bg-purple-200",
       iconColor: "text-purple-600",
     },
     {
@@ -55,6 +58,7 @@ export default function Home() {
       title: "Photography",
       description: "Master composition, lighting and photo editing techniques",
       color: "bg-pink-50",
+      bgColor: "bg-pink-200",
       iconColor: "text-pink-600",
     },
     {
@@ -63,6 +67,7 @@ export default function Home() {
       description:
         "Learn video production, editing and storytelling through motion",
       color: "bg-red-50",
+      bgColor: "bg-red-200",
       iconColor: "text-red-600",
     },
   ];
@@ -156,59 +161,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* About Section */}
-        <section id="about" className="py-20 bg-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-              <div className="space-y-6">
-                <h2 className="text-4xl font-bold text-foreground">
-                  Tentang Kami
-                </h2>
-                <div className="space-y-4 text-foreground/70">
-                  <p>
-                    Computer Education (CE) adalah organisasi kemahasiswaan yang
-                    didirikan dengan visi untuk memberdayakan mahasiswa dengan
-                    keterampilan digital yang relevan di era modern.
-                  </p>
-                  <p>
-                    Kami menyediakan program pembelajaran komprehensif mulai
-                    dari programming, desain grafis, fotografi, hingga
-                    videografi dengan instruktur berpengalaman.
-                  </p>
-                </div>
-                <div className="space-y-3">
-                  <h3 className="font-semibold text-primary text-lg">
-                    Visi Kami
-                  </h3>
-                  <p className="text-foreground/70">
-                    Menjadi pusat pembelajaran digital terkemuka di kampus yang
-                    menghasilkan profesional berkompeten
-                  </p>
-                </div>
-                <div className="space-y-3">
-                  <h3 className="font-semibold text-primary text-lg">
-                    Misi Kami
-                  </h3>
-                  <p className="text-foreground/70">
-                    Menyediakan pelatihan berkualitas, membina komunitas
-                    pembelajar, dan mempersiapkan generasi digital yang siap
-                    bersaing
-                  </p>
-                </div>
-              </div>
-              <div className="relative">
-                <Image
-                  width={500}
-                  height={500}
-                  src="/team-collaboration-digital.jpg"
-                  alt="About Computer Education"
-                  className="rounded-lg shadow-lg"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
+        
         {/* Members Section */}
         <section className="py-20 bg-muted/30">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -242,7 +195,7 @@ export default function Home() {
                             height={500}
                             src={member.image || "/placeholder.svg"}
                             alt={member.name}
-                            className="w-full h-48 object-cover"
+                            className="w-full h-48 object-contain rounded-md"
                           />
                           <div className="p-4">
                             <h3 className="font-bold text-foreground">
@@ -285,7 +238,7 @@ export default function Home() {
                   >
                     <div className="p-6 space-y-4">
                       <div
-                        className={`w-12 h-12 ${course.color} rounded-lg flex items-center justify-center`}
+                        className={`w-12 h-12 ${course.color} ${course.bgColor} rounded-lg flex items-center justify-center`}
                       >
                         <IconComponent
                           className={`${course.iconColor} w-6 h-6`}
@@ -299,7 +252,7 @@ export default function Home() {
                       </p>
                       <Button
                         asChild
-                        variant="ghost"
+                        variant="link"
                         className="text-primary hover:text-primary/80"
                       >
                         <Link href="/kursus">Pelajari Lebih</Link>
