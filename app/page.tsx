@@ -3,27 +3,30 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Code, Palette, Camera, Video, FileText } from "lucide-react";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-} from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
-import { useRef, useEffect, useState } from "react";
-import Image from "next/image";
+import { Code, Palette, Camera, Video, FileText, Calendar } from "lucide-react";
+import Events from "@/public/events.jpg";
+// import {
+//   Carousel,
+//   CarouselContent,
+//   CarouselItem,
+//   CarouselPrevious,
+//   CarouselNext,
+// } from "@/components/ui/carousel";
+// import Autoplay from "embla-carousel-autoplay";
+// import { useRef, useEffect, useState } from "react";
+// import Image from "next/image";
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/navigation";
 import Footer from "@/components/footer";
+import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
 
 export default function Home() {
-  const [isMounted, setIsMounted] = useState(false);
+  // const [isMounted, setIsMounted] = useState(false);
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  // useEffect(() => {
+  //   setIsMounted(true);
+  // }, []);
 
   const courses = [
     {
@@ -72,32 +75,75 @@ export default function Home() {
     },
   ];
 
-  const members = [
-    { name: "Ahmad Pratama", role: "Ketua", image: "/professional-male.jpg" },
+  const events = [
     {
-      name: "Siti Nurhaliza",
-      role: "Wakil Ketua",
-      image: "/professional-female.png",
+      title: "Sertifikasi MTCNA 2025",
+      date: "29 November 2025",
+      image: Events,
+      description:
+        "lorem ipsum dolor sit amet lorem ipsum dolor sit ametlorem ipsum dolor sit amet",
+      tags: ["Sertifikasi", "MTCNA", "Teknologi"],
     },
     {
-      name: "Budi Santoso",
-      role: "Bendahara",
-      image: "/professional-male.jpg",
+      title: "Sertifikasi MTCNA 2025",
+      date: "29 November 2025",
+      image: Events,
+      description:
+        "lorem ipsum dolor sit amet lorem ipsum dolor sit ametlorem ipsum dolor sit amet",
+      tags: ["Sertifikasi", "MTCNA", "Teknologi"],
     },
     {
-      name: "Rina Wijaya",
-      role: "Sekretaris",
-      image: "/professional-female.png",
+      title: "Sertifikasi MTCNA 2025",
+      date: "29 November 2025",
+      image: Events,
+      description:
+        "lorem ipsum dolor sit amet lorem ipsum dolor sit ametlorem ipsum dolor sit amet",
+      tags: ["Sertifikasi", "MTCNA", "Teknologi"],
     },
-    { name: "Dani Hermawan", role: "Anggota", image: "/professional-male.jpg" },
     {
-      name: "Lina Suryanto",
-      role: "Anggota",
-      image: "/professional-female.png",
+      title: "Sertifikasi MTCNA 2025",
+      date: "29 November 2025",
+      image: Events,
+      description:
+        "lorem ipsum dolor sit amet lorem ipsum dolor sit ametlorem ipsum dolor sit amet",
+      tags: ["Sertifikasi", "MTCNA", "Teknologi"],
+    },
+    {
+      title: "Sertifikasi MTCNA 2025",
+      date: "29 November 2025",
+      image: Events,
+      description:
+        "lorem ipsum dolor sit amet lorem ipsum dolor sit ametlorem ipsum dolor sit amet",
+      tags: ["Sertifikasi", "MTCNA", "Teknologi"],
     },
   ];
 
-  const pluginRef = useRef(Autoplay({ delay: 4000, stopOnInteraction: true }));
+  // const members = [
+  //   { name: "Ahmad Pratama", role: "Ketua", image: "/professional-male.jpg" },
+  //   {
+  //     name: "Siti Nurhaliza",
+  //     role: "Wakil Ketua",
+  //     image: "/professional-female.png",
+  //   },
+  //   {
+  //     name: "Budi Santoso",
+  //     role: "Bendahara",
+  //     image: "/professional-male.jpg",
+  //   },
+  //   {
+  //     name: "Rina Wijaya",
+  //     role: "Sekretaris",
+  //     image: "/professional-female.png",
+  //   },
+  //   { name: "Dani Hermawan", role: "Anggota", image: "/professional-male.jpg" },
+  //   {
+  //     name: "Lina Suryanto",
+  //     role: "Anggota",
+  //     image: "/professional-female.png",
+  //   },
+  // ];
+
+  // const pluginRef = useRef(Autoplay({ delay: 4000, stopOnInteraction: true }));
 
   return (
     <>
@@ -161,9 +207,8 @@ export default function Home() {
           </div>
         </section>
 
-        
         {/* Members Section */}
-        <section className="py-20 bg-muted/30">
+        {/* <section className="py-20 bg-muted/30">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold text-foreground mb-4">
@@ -215,7 +260,7 @@ export default function Home() {
               </div>
             )}
           </div>
-        </section>
+        </section> */}
 
         {/* Programs Section */}
         <section className="py-20 bg-white">
@@ -261,6 +306,48 @@ export default function Home() {
                   </Card>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* Events Section */}
+        <section className="py-10">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold text-foreground mb-4 capitalize">
+                Acara yang kami selenggarakan
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {events.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-md border hover:border-2 hover:border-primary"
+                >
+                  <Image
+                    src={item.image}
+                    alt={`image ${item.title}`}
+                    className="rounded-md"
+                  />
+                  {/* Text */}
+                  <div className="flex flex-col gap-2 mt-2 px-3 py-3">
+                    <div className="flex items-center gap-2">
+                      <Calendar size="15" />
+                      <p className="text-sm">{item.date}</p>
+                    </div>
+
+                    <h2 className="font-semibold text-lg">{item.title}</h2>
+                    <p className="text-sm">{item.description}</p>
+
+                    <div className="flex items-center gap-2">
+                      {item.tags.map((tag, index) => (
+                        <Badge key={index}>#{tag}</Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>

@@ -42,16 +42,16 @@ export function Navigation() {
 
           {/* Desktop Auth Buttons */}
           <div className="hidden md:flex items-center gap-3">
-            <Button asChild variant="outline" title="Login ke dashboard">
-              <Link href="/auth/login">Masuk</Link>
+            <Button size={"lg"}>
+              <Link href="/auth/login">Ayo Mulai</Link>
             </Button>
-            <Button
+            {/* <Button
               asChild
               className="bg-primary hover:bg-primary/90 text-white"
               title="Daftar akun baru"
             >
               <Link href="/auth/register">Daftar</Link>
-            </Button>
+            </Button> */}
           </div>
 
           {/* Mobile menu button */}
@@ -83,14 +83,14 @@ export function Navigation() {
                 variant="outline"
                 className="w-full bg-transparent"
               >
-                <Link href="/auth/login">Masuk</Link>
+                <Link href="/auth/login">Ayo Mulai</Link>
               </Button>
-              <Button
+              {/* <Button
                 asChild
                 className="w-full bg-primary hover:bg-primary/90 text-white"
               >
                 <Link href="/auth/register">Daftar</Link>
-              </Button>
+              </Button> */}
             </div>
           </div>
         )}
